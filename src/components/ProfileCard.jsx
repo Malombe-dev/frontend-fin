@@ -43,6 +43,14 @@ export default function ProfileCard({ user }) {
             })}
           </dd>
         </div>
+        {(user.address?.city || user.address?.street) && (
+          <div className="sm:col-span-2">
+            <dt className="font-mono text-[10px] uppercase tracking-wider text-parchment-100/40">Address</dt>
+            <dd className="mt-0.5 text-parchment-100/80">
+              {[user.address.street, user.address.city].filter(Boolean).join(", ")}
+            </dd>
+          </div>
+        )}
       </dl>
     </div>
   );
